@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-accent: #FF7300;
+  --color-accent-contrast: #111111;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #141414;
+  font-family: "Inter Tight", "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+
+.font-display {
+  font-family: "Anton", Impact, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.section-title {
+  font-size: clamp(2.5rem, 6vw, 3.875rem);
+  line-height: 1.1;
+}
+
+.body-copy {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.logo-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.section-wrapper {
+  width: 100%;
+}
+
+.section-shell {
+  margin-inline: auto;
+  max-width: 1358px;
+  /* padding-inline: 1.25rem; */
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 640px) {
+  .body-copy {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .section-shell {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .body-copy {
+    font-size: 1.25rem;
+    line-height: 1.65;
+  }
+
+  .section-shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-motion {
+    transition-duration: 1ms !important;
+  }
+}
